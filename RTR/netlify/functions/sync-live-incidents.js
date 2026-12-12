@@ -35,7 +35,7 @@
 
 const SUPABASE_URL = 'https://sxufittkehlktlfvicom.supabase.co';
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const FD_API_KEY = '15b079ce9d02424994eae82a3e5f4a31';
+const FD_API_KEY = process.env.FD_API_KEY;
 const FD_BASE = 'https://api.football-data.org/v4';
 const CARD_MAP = { YELLOW: 'YELLOW_CARD', YELLOW_RED: 'YELLOW_RED_CARD', RED: 'RED_CARD' };
 
@@ -301,6 +301,9 @@ async function run() {
 exports.handler = async () => {
   if (!SERVICE_KEY) {
     return { statusCode: 500, body: 'SUPABASE_SERVICE_ROLE_KEY not configured' };
+  }
+  if (!FD_API_KEY) {
+    return { statusCode: 500, body: 'FD_API_KEY not configured' };
   }
   // Overlap guard (same container) + adaptive-interval gate (see scheduleNext).
   if (state.running) return { statusCode: 200, body: 'previous run still in progress, skipped' };

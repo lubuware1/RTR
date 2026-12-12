@@ -16,15 +16,9 @@ const path  = require('path');
 
 const PORT = 3000;
 
-// Read the API key directly from shared.js so you only set it in one place
+// The API key comes from the FD_API_KEY environment variable (never committed)
 function getApiKey() {
-  try {
-    const src = fs.readFileSync(path.join(__dirname, 'shared.js'), 'utf8');
-    const m = src.match(/FOOTBALL_DATA_KEY\s*=\s*'([^']*)'/);
-    return m ? m[1] : '';
-  } catch {
-    return '';
-  }
+  return process.env.FD_API_KEY || '';
 }
 
 const MIME = {
@@ -57,7 +51,7 @@ http.createServer((req, res) => {
 
     if (!key) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'FOOTBALL_DATA_KEY not set in shared.js' }));
+      res.end(JSON.stringify({ error: 'FD_API_KEY environment variable not set' }));
       return;
     }
 

@@ -1,6 +1,6 @@
 const https = require('https');
 
-const API_KEY = '15b079ce9d02424994eae82a3e5f4a31';
+const API_KEY = process.env.FD_API_KEY;
 
 exports.handler = async (event) => {
   const { id } = event.queryStringParameters || {};

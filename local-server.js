@@ -10,7 +10,7 @@ const url   = require('url');
 
 const PORT    = 3000;
 const ROOT    = path.join(__dirname, 'RTR');
-const FD_KEY  = '15b079ce9d02424994eae82a3e5f4a31';
+const FD_KEY  = process.env.FD_API_KEY || ''; // set FD_API_KEY in your shell before running
 
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
