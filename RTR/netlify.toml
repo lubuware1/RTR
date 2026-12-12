@@ -1,5 +1,7 @@
 [functions."sync-live-incidents"]
-  schedule = "*/2 * * * *"
+  # Every minute, but only 11:00-22:59 UTC (covers UK kickoffs ~12:00-20:30 plus
+  # stoppage/extra time year-round). Outside that, no invocations at all.
+  schedule = "* 11-22 * * *"
 
 [functions."sync-drive-stories"]
   schedule = "*/10 * * * *"
