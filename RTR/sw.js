@@ -1,4 +1,4 @@
-const CACHE = 'refrater-v6.53';
+const CACHE = 'refrater-v6.54';
 
 // App shell — static assets to cache on install
 const SHELL = [

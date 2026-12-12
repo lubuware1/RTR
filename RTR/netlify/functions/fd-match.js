@@ -1,4 +1,4 @@
-const API_KEY = '15b079ce9d02424994eae82a3e5f4a31';
+const API_KEY = process.env.FD_API_KEY;
 const BASE = 'https://api.football-data.org/v4';
 
 exports.handler = async (event) => {

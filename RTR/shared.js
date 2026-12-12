@@ -6,7 +6,6 @@
 
 // ── FOOTBALL-DATA.ORG API ────────────────────────────────
 // Disabled for World Cup format — no live API used.
-const FOOTBALL_DATA_KEY = '15b079ce9d02424994eae82a3e5f4a31';
 const FD_API_BASE = 'https://api.football-data.org/v4';
 
 // Fetch PL matches for a given matchday.

@@ -1,6 +1,6 @@
 const https = require('https');
 
-const FOOTBALL_DATA_KEY = '15b079ce9d02424994eae82a3e5f4a31';
+const FOOTBALL_DATA_KEY = process.env.FD_API_KEY;
 
 exports.handler = async (event) => {
   const { matchday, season = '2025', comp = 'PL' } = event.queryStringParameters || {};
